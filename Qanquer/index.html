@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-app="qanquer">
+<head>
+<meta charset="utf-8">
+<title>Qanquer</title>
+<meta name="claude:search" content="Training tracker for jump rope and shadowboxing, laid out like a phone app in black and purple. It counts jumps and punches with the camera on the device, and shows streaks, personal bests, a strike library with animated technique, club ranking, homework, a coach view, a parent report and a profile. Fitness app prototype, MVP.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08060c">
+<!-- Nothing may be sent to other servers: the tracking library would otherwise report usage to Google. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos; blob: data: local.adguard.org ws://local.adguard.org wss://local.adguard.org"/>
+<script type="text/javascript" nonce="4c7bb8d610e2447fb3b3b0eb263" src="//local.adguard.org?ts=1798561612761&amp;type=content-script&amp;dmn=af367fe1-f083-4dda-ad68-871f896e8c03.frame.claudeusercontent.com&amp;css=1&amp;js=1&amp;gcss=1&amp;rel=1&amp;rji=1"></script>
+<script type="text/javascript" nonce="4c7bb8d610e2447fb3b3b0eb263" src="//local.adguard.org?ts=1798561612761&amp;name=AdGuard%20Popup%20Blocker%20%28Beta%29&amp;name=AdGuard%20Assistant%20%28Beta%29&amp;name=AdGuard%20Extra%20%28Beta%29&amp;type=user-script"></script><link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500L12 4l8.500 7.500M5.500 10v10h13V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-rope" viewBox="0 0 24 24"><path d="M5 10v4c0 9 7 9 7 2s7-7 7 2v-8"/><path class="fat" d="M5 4v5M19 4v5"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 16.500C4.500 14.500 4 12 4 9.500 4 6 6.500 3.500 10.500 3.500h3.500c3.500 0 6 2.500 6 6 0 3-1 5.500-3 7M7 16.500V20.500h10v-4zM4.300 11.500c2 1.500 7.200 1.700 7.200-.8 0-2-2.500-2-4.500-1.700"/></symbol>
+  <symbol id="i-club" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.200"/><path d="M6.500 19.500c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><path d="M5.800 5.800a2.400 2.400 0 1 0 .4 4.600M1.800 17c0-2.500 1-4 3-4.400M18.200 5.800a2.400 2.400 0 1 1-.4 4.600M22.200 17c0-2.500-1-4-3-4.400"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 48 60"><path d="M26 1c1 9 8 13 13 21 5 7 6 14 4 21-3 10-10 16-19 16S7 53 4 44c-2-8 1-15 6-21 1 4 3 6 5 7 0-11 3-21 11-29z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.500h3.500l1.500-2.500h7l1.500 2.500h3.500v10.500h-17z"/><circle cx="12" cy="13.500" r="3.200"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.500L20 8.500M20 4v4.500h-4.500M20 13a8 8 0 0 1-14 4.500L4 15.500M4 20v-4.500h4.500"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM7.500 6H4c0 3 1.300 4.700 3.800 5M16.500 6H20c0 3-1.300 4.700-3.800 5M12 14.500V18M8.500 20h7"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7.500" r="3"/><circle cx="17" cy="11" r="2.200"/><path d="M2.500 19.500c0-4 2-6 5.500-6s5 2 5.200 6M14 16c.7-.8 1.700-1 3-1 2.700 0 4.200 1.500 4.200 4.500"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3.500 6.500h17v11.500h-17zM3.500 10.500h17M7 14.500h3"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-5"/></symbol>
+</svg>
+
+<div id="screen" class="screen"></div>
+
+<nav class="tabs" id="tabs" aria-label="Main">
+  <a href="#home"><i><svg><use href="#i-home"/></svg></i>Home</a>
+  <a href="#jump"><i><svg><use href="#i-rope"/></svg></i>Jump R</a>
+  <a href="#box"><i><svg><use href="#i-glove"/></svg></i>Shadow B</a>
+  <a href="#club"><i><svg><use href="#i-club"/></svg></i>Club</a>
+  <a href="#more"><i><svg><use href="#i-more"/></svg></i>More</a>
+</nav>
+
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
